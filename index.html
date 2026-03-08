@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taxonomic | AI-Powered Tax Practice Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════════════════
+           XPRO-INSPIRED DESIGN SYSTEM
+           Dark navy + teal accent + modern fintech aesthetic
+           ═══════════════════════════════════════════════════ */
+
+        :root {
+            /* Core palette */
+            --dark-900: #070B14;
+            --dark-800: #0B1120;
+            --dark-700: #111827;
+            --dark-600: #1E293B;
+
+            /* Accent — bright teal (CTAs on dark backgrounds, glow effects) */
+            --accent: #06D6A0;
+            --accent-light: #34E8B8;
+            --accent-dark: #059669;
+            --accent-glow: rgba(6, 214, 160, .15);
+            --accent-glow-strong: rgba(6, 214, 160, .25);
+
+            /* v5 Primary — darker teal for interactive elements */
+            --primary: #0D9488;
+            --primary-hover: #0F766E;
+            --primary-surface: #F0FDFA;
+            --primary-text: #115E59;
+
+            /* Brand — legacy accent */
+            --brand: #c95926;
+
+            /* Neutrals */
+            --white: #FFFFFF;
+            --gray-50: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --gray-200: #E2E8F0;
+            --gray-300: #CBD5E1;
+            --gray-400: #94A3B8;
+            --gray-500: #64748B;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1E293B;
+
+            /* v5 structural tokens */
+            --dark: #1E293B;
+            --body: #334155;
+            --muted: #566A7F;
+            --border: #CBD5E1;
+            --border-subtle: #E2E8F0;
+            --surface: #FFFFFF;
+
+            /* System */
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --error: #EF4444;
+
+            /* v5 semantic surface/text pairs */
+            --warn-surface: #FEF3C7;
+            --warn-text: #92400E;
+            --error-surface: #FEF2F2;
+            --error-text: #991B1B;
+            --info-surface: #EFF6FF;
+            --info-text: #1E40AF;
+            --success-surface: #F0FDF4;
+            --success-text: #166534;
+
+            /* Typography */
+            --font-heading: 'DM Sans', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
+            --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,.12);
+            --shadow-glow: 0 0 40px var(--accent-glow);
+
+            /* Radius */
+            --radius-sm: 8px;
+            --radius-btn: 10px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+
+            /* Focus ring */
+            --focus-ring: 0 0 0 3px rgba(13, 148, 136, 0.25);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--gray-700);
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a { color: var(--accent-dark); text-decoration: none; transition: color .2s; }
+        a:hover { color: var(--accent); }
+        img { max-width: 100%; display: block; }
+
+        /* ── Typography ─────────────────────────────── */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--dark-700);
+        }
+        .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 { color: var(--white); }
+        .dark p, .dark span { color: var(--gray-400); }
+
+        /* ── Navigation ─────────────────────────────── */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(7, 11, 20, .85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,.06);
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-brand {
+            font-family: var(--font-heading);
+            font-size: 1.375rem;
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+        .nav-brand span { color: var(--accent); }
+        .nav-brand:hover { color: var(--white); }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+        }
+        .nav-links a {
+            font-size: .875rem;
+            font-weight: 500;
+            color: var(--gray-400);
+            text-decoration: none;
+            transition: color .2s;
+            position: relative;
+        }
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--white); }
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 1px;
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* ── Buttons ────────────────────────────────── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: .875rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all .25s ease;
+            border-radius: var(--radius-full);
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: var(--dark-900);
+            padding: 10px 24px;
+        }
+        .btn-primary:hover {
+            background: var(--accent-light);
+            color: var(--dark-900);
+            box-shadow: var(--shadow-glow);
+            transform: translateY(-1px);
+        }
+        .btn-primary-lg {
+            padding: 14px 32px;
+            font-size: .9375rem;
+        }
+        .btn-ghost {
+            background: transparent;
+            color: var(--gray-300);
+            padding: 10px 20px;
+        }
+        .btn-ghost:hover { color: var(--white); }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--gray-200);
+            color: var(--dark-700);
+            padding: 10px 24px;
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent-dark);
+        }
+        .btn-outline-light {
+            border-color: rgba(255,255,255,.15);
+            color: var(--white);
+        }
+        .btn-outline-light:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .btn-white {
+            background: var(--white);
+            color: var(--dark-900);
+            padding: 14px 32px;
+            font-size: .9375rem;
+        }
+        .btn-white:hover {
+            background: var(--gray-100);
+            color: var(--dark-900);
+            transform: translateY(-1px);
+        }
+        .btn-arrow::after {
+            content: '\2192';
+            transition: transform .2s;
+        }
+        .btn-arrow:hover::after { transform: translateX(3px); }
+
+        /* ── Sections ───────────────────────────────── */
+        .section {
+            padding: 100px 32px;
+        }
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-dark {
+            background: var(--dark-800);
+        }
+        .section-darker {
+            background: var(--dark-900);
+        }
+        .section-light {
+            background: var(--gray-50);
+        }
+        .section-header {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 56px;
+        }
+        .section-header .overline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        .section-header .overline::before {
+            content: '';
+            width: 20px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 1px;
+        }
+        .section-header h2 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .section-header p {
+            font-size: 1.0625rem;
+            color: var(--gray-500);
+            line-height: 1.8;
+        }
+        .dark .section-header p { color: var(--gray-400); }
+
+        /* ── Grid ───────────────────────────────────── */
+        .grid { display: grid; gap: 24px; }
+        .grid-2 { grid-template-columns: 1fr 1fr; }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+        /* ── Cards ──────────────────────────────────── */
+        .card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            transition: all .3s ease;
+        }
+        .card:hover {
+            border-color: var(--gray-300);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        .card-dark {
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(255,255,255,.06);
+        }
+        .card-dark:hover {
+            border-color: rgba(255,255,255,.12);
+            background: rgba(255,255,255,.05);
+        }
+        .card-glow:hover {
+            border-color: rgba(6, 214, 160, .3);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            background: var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+        }
+        .card h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .card p {
+            font-size: .9375rem;
+            color: var(--gray-500);
+            line-height: 1.7;
+        }
+        .card-dark h3 { color: var(--white); }
+        .card-dark p { color: var(--gray-400); }
+
+        /* ── Badge ──────────────────────────────────── */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: .75rem;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: var(--radius-full);
+            background: var(--accent-glow);
+            color: var(--accent);
+        }
+        .badge-outline {
+            background: transparent;
+            border: 1px solid var(--gray-300);
+            color: var(--gray-500);
+        }
+        .badge-dark {
+            background: rgba(255,255,255,.06);
+            color: var(--gray-400);
+        }
+        .badge-white {
+            background: rgba(255,255,255,.1);
+            color: var(--white);
+        }
+
+        /* ── Stat ───────────────────────────────────── */
+        .stat-value {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+
+        /* ── Step indicator ─────────────────────────── */
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-full);
+            background: var(--accent);
+            color: var(--dark-900);
+            font-size: .8125rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        /* ── Divider ────────────────────────────────── */
+        .divider {
+            height: 1px;
+            background: var(--gray-200);
+            margin: 32px 0;
+        }
+        .divider-dark {
+            background: rgba(255,255,255,.06);
+        }
+
+        /* ── Footer ─────────────────────────────────── */
+        .footer {
+            background: var(--dark-900);
+            padding: 64px 32px 32px;
+            border-top: 1px solid rgba(255,255,255,.04);
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+            margin-bottom: 32px;
+        }
+        .footer-brand {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+        }
+        .footer-brand span { color: var(--accent); }
+        .footer-brand:hover { color: var(--white); }
+        .footer-desc {
+            font-size: .875rem;
+            color: var(--gray-500);
+            max-width: 280px;
+            margin-top: 8px;
+        }
+        .footer-links {
+            display: flex;
+            gap: 64px;
+        }
+        .footer-col h4 {
+            font-size: .75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--gray-400);
+            margin-bottom: 16px;
+        }
+        .footer-col a {
+            display: block;
+            font-size: .875rem;
+            color: var(--gray-500);
+            margin-bottom: 10px;
+            transition: color .2s;
+        }
+        .footer-col a:hover { color: var(--white); }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-copy {
+            font-size: .75rem;
+            color: var(--gray-600);
+        }
+        .footer-trust {
+            font-size: .75rem;
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .footer-trust::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        /* ── SVG Icons ─────────────────────────────── */
+        .card-icon svg { color: var(--accent); }
+
+        /* ── Product Mockup ────────────────────────── */
+        .product-mockup {
+            background: var(--dark-700);
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(255,255,255,.08);
+            overflow: hidden;
+            box-shadow: 0 24px 80px rgba(0,0,0,.4);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .product-mockup-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: var(--dark-800);
+            border-bottom: 1px solid rgba(255,255,255,.06);
+        }
+        .product-mockup-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .product-mockup-body {
+            padding: 0;
+        }
+
+        /* ── Section Narrative ─────────────────────── */
+        .section-narrative {
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: 1.0625rem;
+            line-height: 1.9;
+        }
+        .section-narrative p {
+            margin-bottom: 20px;
+        }
+        .section-narrative p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ── Trust Bar ─────────────────────────────── */
+        .trust-bar {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            padding: 32px 0 0;
+        }
+        .trust-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .8125rem;
+            font-weight: 600;
+        }
+        .trust-bar-item::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        /* ── Price Checklist ───────────────────────── */
+        .price-checklist {
+            text-align: left;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray-200);
+        }
+        .price-checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: .8125rem;
+            color: var(--gray-600);
+            padding: 4px 0;
+        }
+        .price-checklist-item svg {
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* ── Responsive ─────────────────────────────── */
+        @media (max-width: 1024px) {
+            .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+        }
+        /* Mobile menu button */
+        .pub-mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gray-400);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            line-height: 1;
+        }
+        @media (max-width: 768px) {
+            .pub-mobile-menu { display: block; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: rgba(7, 11, 20, .97);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 12px 24px 20px;
+                gap: 0;
+                border-bottom: 1px solid rgba(255,255,255,.06);
+                z-index: 999;
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a {
+                padding: 12px 0;
+                font-size: 1rem;
+                display: block;
+                border-bottom: 1px solid rgba(255,255,255,.04);
+            }
+            .nav-links a:last-child { border-bottom: none; }
+            .nav-actions .btn-ghost { display: none; }
+            .nav-actions .btn { font-size: .75rem; padding: 8px 16px; }
+            .section { padding: 64px 20px; }
+            .section-header h2 { font-size: 1.75rem; }
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .footer-top { flex-direction: column; gap: 32px; }
+            .footer-links { flex-direction: column; gap: 24px; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+            h1 { font-size: 2.25rem !important; }
+            .trust-bar { gap: 16px; flex-direction: column; align-items: center; }
+            .product-mockup { border-radius: var(--radius-md); }
+            .product-mockup-body { flex-direction: column; }
+            .product-mockup-body > div:first-child { display: none; }
+        }
+        @media (max-width: 480px) {
+            .section { padding: 48px 16px; }
+            h1 { font-size: 1.75rem !important; }
+            .section-header h2 { font-size: 1.5rem; }
+            .btn-row { flex-direction: column; }
+            .btn-row .btn { width: 100%; justify-content: center; }
+        }
+    </style>
+    <style>
+    .hero-split{display:flex;align-items:center;gap:60px;max-width:1200px;margin:0 auto;position:relative;z-index:1}
+    .hero-copy{flex:1 1 50%;min-width:0}
+    .hero-visual{flex:1 1 50%;min-width:0;position:relative}
+
+    @media(max-width:900px){
+        .hero-split{flex-direction:column;gap:48px;text-align:center}
+        .hero-copy{flex:none;width:100%}
+        .hero-copy .btn-row{justify-content:center}
+        .hero-visual{flex:none;width:100%;max-width:420px;margin:0 auto}
+        .hero-copy h1{font-size:2.25rem!important}
+    }
+
+    /* ═══ Orbit Visual ═══ */
+    .orbit-scene{position:relative;width:100%;max-width:460px;margin:0 auto;aspect-ratio:1}
+
+    /* Center hub */
+    .orbit-center{
+        position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10;
+        width:120px;height:120px;border-radius:50%;
+        background:radial-gradient(circle,rgba(16,185,129,.1) 0%,rgba(16,185,129,.03) 60%,transparent 100%);
+        border:1.5px solid rgba(16,185,129,.2);
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+        box-shadow:0 0 80px rgba(16,185,129,.1),0 0 160px rgba(16,185,129,.05);
+    }
+    .orbit-center::before{content:'';position:absolute;inset:-16px;border-radius:50%;border:1px solid rgba(16,185,129,.06);pointer-events:none}
+    .orbit-center::after{content:'';position:absolute;inset:-32px;border-radius:50%;border:1px solid rgba(16,185,129,.03);pointer-events:none}
+    .orbit-center-brand{font-family:var(--font-heading);font-weight:800;font-size:16px;color:#fff;letter-spacing:-.3px}
+    .orbit-center-brand span{color:var(--accent)}
+    .orbit-center-sub{font-size:7.5px;text-transform:uppercase;letter-spacing:2.5px;color:rgba(255,255,255,.3);font-weight:600}
+
+    /* Pulse glow on center */
+    @keyframes center-pulse{
+        0%,100%{box-shadow:0 0 80px rgba(16,185,129,.1),0 0 160px rgba(16,185,129,.05)}
+        50%{box-shadow:0 0 100px rgba(16,185,129,.15),0 0 200px rgba(16,185,129,.08)}
+    }
+    .orbit-center{animation:center-pulse 4s ease-in-out infinite}
+
+    /* Orbit rings */
+    .orbit-ring{position:absolute;top:50%;left:50%;border-radius:50%;pointer-events:none}
+    .orbit-ring-1{width:320px;height:320px;margin:-160px 0 0 -160px;border:1px solid rgba(255,255,255,.04)}
+    .orbit-ring-2{width:322px;height:322px;margin:-161px 0 0 -161px;border:1px dashed rgba(255,255,255,.03)}
+
+    /* Orbiting cards */
+    .orbit-card{
+        position:absolute;top:50%;left:50%;
+        width:115px;margin:-75px 0 0 -57.5px;
+        animation:orbit-path 28s linear infinite;
+        z-index:5;
+    }
+    .orbit-itr12{animation-delay:0s}
+    .orbit-prov{animation-delay:-7s}
+    .orbit-itr14{animation-delay:-14s}
+    .orbit-vat{animation-delay:-21s}
+
+    @keyframes orbit-path{
+        from{transform:rotate(0deg) translateX(160px) rotate(0deg)}
+        to{transform:rotate(360deg) translateX(160px) rotate(-360deg)}
+    }
+
+    /* Card inner styling */
+    .orbit-card-inner{
+        background:rgba(255,255,255,.05);
+        backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+        border:1px solid rgba(255,255,255,.08);
+        border-radius:14px;overflow:hidden;
+        box-shadow:0 8px 32px rgba(0,0,0,.4),0 0 0 0 var(--card-glow,transparent);
+        transition:box-shadow .3s ease,transform .3s ease;
+    }
+    .orbit-card:hover .orbit-card-inner{
+        box-shadow:0 12px 48px rgba(0,0,0,.5),0 0 30px var(--card-glow,rgba(16,185,129,.12));
+        transform:scale(1.05);
+    }
+
+    .orbit-card-accent{height:3px;width:100%}
+    .orbit-card-body{padding:14px 12px 16px;text-align:center}
+    .orbit-card-icon{
+        width:38px;height:38px;border-radius:10px;
+        margin:0 auto 10px;
+        display:flex;align-items:center;justify-content:center;
+    }
+    .orbit-card-icon svg{width:18px;height:18px;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+    .orbit-card-code{font-family:var(--font-mono,monospace);font-size:15px;font-weight:700;color:#fff;letter-spacing:.5px;margin-bottom:3px}
+    .orbit-card-label{font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1.5px;font-weight:500;margin-bottom:12px}
+    .orbit-card-lines{display:flex;flex-direction:column;gap:4px;padding:0 6px}
+    .orbit-card-line{height:2.5px;border-radius:1.5px;background:rgba(255,255,255,.06)}
+    .orbit-card-line:nth-child(2){width:72%}
+    .orbit-card-line:nth-child(3){width:55%}
+
+    /* Card color variants */
+    .orbit-itr12{--card-glow:rgba(16,185,129,.2)}
+    .orbit-itr12 .orbit-card-accent{background:linear-gradient(90deg,#10B981,#34D399)}
+    .orbit-itr12 .orbit-card-icon{background:rgba(16,185,129,.12)}
+    .orbit-itr12 .orbit-card-icon svg{stroke:#34D399}
+
+    .orbit-prov{--card-glow:rgba(59,130,246,.2)}
+    .orbit-prov .orbit-card-accent{background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+    .orbit-prov .orbit-card-icon{background:rgba(59,130,246,.12)}
+    .orbit-prov .orbit-card-icon svg{stroke:#60A5FA}
+
+    .orbit-itr14{--card-glow:rgba(139,92,246,.2)}
+    .orbit-itr14 .orbit-card-accent{background:linear-gradient(90deg,#8B5CF6,#A78BFA)}
+    .orbit-itr14 .orbit-card-icon{background:rgba(139,92,246,.12)}
+    .orbit-itr14 .orbit-card-icon svg{stroke:#A78BFA}
+
+    .orbit-vat{--card-glow:rgba(245,158,11,.2)}
+    .orbit-vat .orbit-card-accent{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+    .orbit-vat .orbit-card-icon{background:rgba(245,158,11,.12)}
+    .orbit-vat .orbit-card-icon svg{stroke:#FBBF24}
+
+    /* Credit cost badges */
+    .orbit-card-credits{
+        margin-top:8px;
+        font-family:var(--font-mono,monospace);font-size:9px;font-weight:600;
+        color:rgba(255,255,255,.3);letter-spacing:.5px;
+    }
+
+    /* Mobile adjustments */
+    @media(max-width:900px){
+        .orbit-scene{max-width:340px}
+        .orbit-card{width:95px;margin:-62px 0 0 -47.5px}
+        .orbit-ring-1{width:260px;height:260px;margin:-130px 0 0 -130px}
+        .orbit-ring-2{width:262px;height:262px;margin:-131px 0 0 -131px}
+        .orbit-center{width:96px;height:96px}
+        .orbit-center-brand{font-size:13px}
+        .orbit-card-body{padding:10px 8px 12px}
+        .orbit-card-icon{width:30px;height:30px;border-radius:8px;margin-bottom:8px}
+        .orbit-card-icon svg{width:14px;height:14px}
+        .orbit-card-code{font-size:12px}
+        .orbit-card-label{font-size:7.5px;margin-bottom:8px}
+        .orbit-card-lines{gap:3px;padding:0 4px}
+        .orbit-card-line{height:2px}
+        .orbit-card-credits{font-size:8px;margin-top:6px}
+    }
+    @media(max-width:900px){
+        @keyframes orbit-path{
+            from{transform:rotate(0deg) translateX(130px) rotate(0deg)}
+            to{transform:rotate(360deg) translateX(130px) rotate(-360deg)}
+        }
+    }
+</style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="/" class="nav-brand"><span>Tax</span>onomic</a>
+            <button class="pub-mobile-menu" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">&#9776;</button>
+            <div class="nav-links">
+                <a href="/" class="active">Home</a>
+                <a href="/how-it-works" >How It Works</a>
+                <a href="/features" >Features</a>
+                <a href="/pricing" >Pricing</a>
+                <a href="/contact" >Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="/login" class="btn btn-ghost">Sign In</a>
+                <a href="/signup" class="btn btn-primary btn-arrow">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══ Hero ═══════════════════════════════════════════ -->
+<section class="section section-darker dark" style="padding:180px 32px 120px;position:relative;overflow:hidden">
+    <div style="position:absolute;top:-200px;right:-100px;width:600px;height:600px;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 70%);pointer-events:none"></div>
+    <div style="position:absolute;bottom:-300px;left:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(6,214,160,.06) 0%,transparent 70%);pointer-events:none"></div>
+
+    <div class="hero-split">
+        <!-- Left: Copy -->
+        <div class="hero-copy">
+            <div class="badge badge-dark" style="margin-bottom:24px">Built for South African tax practices</div>
+            <h1 style="font-size:3.5rem;font-weight:800;line-height:1.1;margin-bottom:24px;color:var(--white)">
+                Tax return automation<br>for South African practices.
+            </h1>
+            <p style="font-size:1.125rem;color:var(--gray-400);max-width:540px;margin-bottom:40px;line-height:1.8">
+                Source document ingestion. AI-driven classification and SARS source code mapping. Working papers for ITR12s, ITR14s, IRP6 (provisional), and VAT returns &mdash; generated in seconds.
+            </p>
+            <div class="btn-row" style="display:flex;gap:16px;flex-wrap:wrap">
+                <a href="/contact" class="btn btn-primary btn-primary-lg btn-arrow">Book a Demo</a>
+                <a href="/how-it-works" class="btn btn-outline-light btn-primary-lg">See How It Works</a>
+            </div>
+        </div>
+
+        <!-- Right: Orbiting returns visual -->
+        <div class="hero-visual">
+            <div class="orbit-scene">
+                <!-- Center hub -->
+                <div class="orbit-center">
+                    <div class="orbit-center-brand"><span>Tax</span>onomic</div>
+                    <div class="orbit-center-sub">Platform</div>
+                </div>
+
+                <!-- Orbit rings -->
+                <div class="orbit-ring orbit-ring-1"></div>
+                <div class="orbit-ring orbit-ring-2"></div>
+
+                <!-- ITR12 — Personal Tax Return -->
+                <div class="orbit-card orbit-itr12">
+                    <div class="orbit-card-inner">
+                        <div class="orbit-card-accent"></div>
+                        <div class="orbit-card-body">
+                            <div class="orbit-card-icon">
+                                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            </div>
+                            <div class="orbit-card-code">ITR12</div>
+                            <div class="orbit-card-label">Personal Tax</div>
+                            <div class="orbit-card-lines">
+                                <div class="orbit-card-line"></div>
+                                <div class="orbit-card-line"></div>
+                                <div class="orbit-card-line"></div>
+                            </div>
+                            <div class="orbit-card-credits">1 credit</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IRP6 — Provisional Tax Return -->
+                <div class="orbit-card orbit-prov">
+                    <div class="orbit-card-inner">
+                        <div class="orbit-card-accent"></div>
+                        <div class="orbit-card-body">
+                            <div class="orbit-card-icon">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </div>
+                            <div class="orbit-card-code">IRP6</div>
+                            <div class="orbit-card-label">Provisional</div>
+                            <div class="orbit-card-lines">
+                                <div class="orbit-card-line"></div>
+                                <div class="orbit-card-line"></div>
+                                <div class="orbit-card-line"></div>
+                            </div>
+                            <div class="orbit-card-credits">1 credit</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ITR14 — Company Tax Return -->
+                <div class="orbit-card orbit-itr14">
+                    <div class="orbit-card-inner">
+                        <div class="orbit-card-accent"></div>
+                        <div class="orbit-card-body">
+                            <div class="orbit-card-icon">
+                                <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                            </div>
+                            <div class="orbit-card-code">ITR14</div>
+                            <div class="orbit-card-label">Company Tax</div>
+                            <div class="orbit-card-lines">
+                                <div class="orbit-card-line"></div>
+                                <div class="orbit-card-line"></div>
+                                <div class="orbit-card-line"></div>
+                            </div>
+                            <div class="orbit-card-credits">3 credits</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VAT — VAT Return -->
+                <div class="orbit-card orbit-vat">
+                    <div class="orbit-card-inner">
+                        <div class="orbit-card-accent"></div>
+                        <div class="orbit-card-body">
+                            <div class="orbit-card-icon">
+                                <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            </div>
+                            <div class="orbit-card-code">VAT</div>
+                            <div class="orbit-card-label">VAT Return</div>
+                            <div class="orbit-card-lines">
+                                <div class="orbit-card-line"></div>
+                                <div class="orbit-card-line"></div>
+                                <div class="orbit-card-line"></div>
+                            </div>
+                            <div class="orbit-card-credits">2 credits</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ How It Works (Summary) ═════════════════════════ -->
+<section class="section">
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="overline">Process</div>
+            <h2>How it works</h2>
+            <p>Three steps. Source documents to SARS-ready working papers.</p>
+        </div>
+        <div class="grid grid-3">
+            <div style="text-align:center">
+                <div class="step-badge">01</div>
+                <h3 style="font-size:1.25rem;margin-bottom:8px">Upload the documents</h3>
+                <p style="font-size:.9375rem;color:var(--gray-500)">IRP5s, IT3(b)s, medical aid certs, RA certs, bank statements &mdash; drag them in or have your clients upload directly through the portal. Taxonomic identifies each document type automatically.</p>
+            </div>
+            <div style="text-align:center">
+                <div class="step-badge">02</div>
+                <h3 style="font-size:1.25rem;margin-bottom:8px">Taxonomic reads and extracts</h3>
+                <p style="font-size:.9375rem;color:var(--gray-500)">Every document is read using OCR and AI extraction. SARS source codes are identified, amounts are pulled, and bank statement transactions are classified. Your team reviews &mdash; not re-types.</p>
+            </div>
+            <div style="text-align:center">
+                <div class="step-badge">03</div>
+                <h3 style="font-size:1.25rem;margin-bottom:8px">Your working paper is ready</h3>
+                <p style="font-size:.9375rem;color:var(--gray-500)">Gross income, deductions, credits, tax paid &mdash; compiled into an Excel workbook with SARS source codes mapped to the correct return fields &mdash; ITR12, ITR14, or provisional. Open it, confirm the numbers, file on eFiling.</p>
+            </div>
+        </div>
+        <div style="text-align:center;margin-top:48px">
+            <a href="/how-it-works" class="btn btn-outline btn-arrow">See the full walkthrough</a>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ Product Mockup ═════════════════════════════════ -->
+<section class="section section-darker dark" style="position:relative;overflow:hidden">
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:400px;background:radial-gradient(ellipse,var(--accent-glow) 0%,transparent 70%);pointer-events:none"></div>
+    <div class="section-inner" style="position:relative;z-index:1">
+        <div style="text-align:center;margin-bottom:48px">
+            <h2 style="font-size:2rem;font-weight:800;color:var(--white);margin-bottom:12px">This is what your dashboard looks like</h2>
+            <p style="color:var(--gray-400);font-size:1.0625rem">Every client, every document, every working paper &mdash; in one place.</p>
+        </div>
+
+        <div class="product-mockup">
+            <!-- Browser toolbar -->
+            <div class="product-mockup-toolbar">
+                <div class="product-mockup-dot" style="background:#ff5f57"></div>
+                <div class="product-mockup-dot" style="background:#febc2e"></div>
+                <div class="product-mockup-dot" style="background:#28c840"></div>
+                <div style="flex:1;text-align:center;font-size:.75rem;color:var(--gray-500)">app.taxonomic.co.za</div>
+            </div>
+            <!-- Dashboard content -->
+            <div class="product-mockup-body" style="display:flex;min-height:380px">
+                <!-- Sidebar -->
+                <div style="width:200px;background:var(--dark-800);border-right:1px solid rgba(255,255,255,.06);padding:20px 0;flex-shrink:0">
+                    <div style="padding:0 16px 20px;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:12px">
+                        <div style="font-family:var(--font-heading);font-weight:800;font-size:.9375rem;color:var(--white)"><span style="color:var(--accent)">Tax</span>onomic</div>
+                    </div>
+                    <div style="padding:8px 16px;font-size:.8125rem;font-weight:600;color:var(--white);background:rgba(255,255,255,.06);border-left:2px solid var(--accent)">Dashboard</div>
+                    <div style="padding:8px 16px;font-size:.8125rem;color:var(--gray-500)">Clients</div>
+                    <div style="padding:8px 16px;font-size:.8125rem;color:var(--gray-500)">Returns</div>
+                    <div style="padding:8px 16px;font-size:.8125rem;color:var(--gray-500)">Billing</div>
+                </div>
+                <!-- Main area -->
+                <div style="flex:1;padding:24px;overflow:hidden">
+                    <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-500);margin-bottom:16px">Tax Season 2026 &middot; Client Documents</div>
+                    <!-- Client rows -->
+                    <div style="display:flex;flex-direction:column;gap:1px">
+                        <div style="display:flex;align-items:center;padding:14px 16px;background:rgba(255,255,255,.03);border-radius:var(--radius-sm) var(--radius-sm) 0 0;gap:16px">
+                            <div style="width:32px;height:32px;border-radius:50%;background:var(--accent-glow);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:var(--accent);flex-shrink:0">PN</div>
+                            <div style="flex:1;min-width:0">
+                                <div style="font-size:.875rem;font-weight:600;color:var(--white)">Priya Naidoo</div>
+                                <div style="font-size:.75rem;color:var(--gray-500)">Individual &middot; ITR12</div>
+                            </div>
+                            <div style="display:flex;gap:6px;align-items:center">
+                                <div style="width:48px;height:4px;border-radius:2px;background:var(--accent)"></div>
+                                <span style="font-size:.75rem;color:var(--accent);font-weight:600">4/4</span>
+                            </div>
+                            <span style="font-size:.6875rem;font-weight:600;padding:3px 10px;border-radius:var(--radius-full);background:rgba(16,185,129,.1);color:var(--accent)">Workbook ready</span>
+                        </div>
+                        <div style="display:flex;align-items:center;padding:14px 16px;background:rgba(255,255,255,.02);gap:16px">
+                            <div style="width:32px;height:32px;border-radius:50%;background:rgba(245,158,11,.12);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#F59E0B;flex-shrink:0">SM</div>
+                            <div style="flex:1;min-width:0">
+                                <div style="font-size:.875rem;font-weight:600;color:var(--white)">Sipho Mkhize</div>
+                                <div style="font-size:.75rem;color:var(--gray-500)">Individual &middot; ITR12</div>
+                            </div>
+                            <div style="display:flex;gap:6px;align-items:center">
+                                <div style="width:48px;height:4px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden"><div style="width:50%;height:100%;background:#F59E0B;border-radius:2px"></div></div>
+                                <span style="font-size:.75rem;color:#F59E0B;font-weight:600">2/4</span>
+                            </div>
+                            <span style="font-size:.6875rem;font-weight:600;padding:3px 10px;border-radius:var(--radius-full);background:rgba(245,158,11,.1);color:#F59E0B">In progress</span>
+                        </div>
+                        <div style="display:flex;align-items:center;padding:14px 16px;background:rgba(255,255,255,.03);gap:16px">
+                            <div style="width:32px;height:32px;border-radius:50%;background:var(--accent-glow);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:var(--accent);flex-shrink:0">KD</div>
+                            <div style="flex:1;min-width:0">
+                                <div style="font-size:.875rem;font-weight:600;color:var(--white)">Karen du Plessis</div>
+                                <div style="font-size:.75rem;color:var(--gray-500)">Individual &middot; ITR12</div>
+                            </div>
+                            <div style="display:flex;gap:6px;align-items:center">
+                                <div style="width:48px;height:4px;border-radius:2px;background:var(--accent)"></div>
+                                <span style="font-size:.75rem;color:var(--accent);font-weight:600">4/4</span>
+                            </div>
+                            <span style="font-size:.6875rem;font-weight:600;padding:3px 10px;border-radius:var(--radius-full);background:rgba(16,185,129,.1);color:var(--accent)">Workbook ready</span>
+                        </div>
+                        <div style="display:flex;align-items:center;padding:14px 16px;background:rgba(255,255,255,.02);border-radius:0 0 var(--radius-sm) var(--radius-sm);gap:16px">
+                            <div style="width:32px;height:32px;border-radius:50%;background:rgba(239,68,68,.1);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#EF4444;flex-shrink:0">RM</div>
+                            <div style="flex:1;min-width:0">
+                                <div style="font-size:.875rem;font-weight:600;color:var(--white)">Rajesh Maharaj</div>
+                                <div style="font-size:.75rem;color:var(--gray-500)">Provisional &middot; PROV</div>
+                            </div>
+                            <div style="display:flex;gap:6px;align-items:center">
+                                <div style="width:48px;height:4px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden"><div style="width:0%;height:100%;background:var(--accent);border-radius:2px"></div></div>
+                                <span style="font-size:.75rem;color:var(--gray-500);font-weight:600">0/7</span>
+                            </div>
+                            <span style="font-size:.6875rem;font-weight:600;padding:3px 10px;border-radius:var(--radius-full);background:rgba(239,68,68,.1);color:#EF4444">Awaiting docs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ Role Shift ═════════════════════════════════════ -->
+<section class="section section-light">
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="overline">The Shift</div>
+            <h2>From data entry to review</h2>
+        </div>
+        <div class="grid grid-2" style="gap:32px">
+            <!-- Today -->
+            <div class="card" style="border-color:#fecaca;background:#FFFBFB">
+                <div class="badge" style="background:#fef2f2;color:#dc2626;margin-bottom:16px">Today</div>
+                <h3 style="font-size:1.25rem;margin-bottom:6px">Your staff are preparers</h3>
+                <div style="display:flex;align-items:center;gap:8px;font-size:.8125rem;font-weight:600;color:var(--gray-500);margin:12px 0 16px;flex-wrap:wrap">
+                    <span style="padding:4px 10px;background:var(--gray-100);border-radius:var(--radius-full)">Open PDF</span>
+                    <span style="color:var(--gray-400)">&rarr;</span>
+                    <span style="padding:4px 10px;background:var(--gray-100);border-radius:var(--radius-full)">Find codes</span>
+                    <span style="color:var(--gray-400)">&rarr;</span>
+                    <span style="padding:4px 10px;background:var(--gray-100);border-radius:var(--radius-full)">Key in</span>
+                    <span style="color:var(--gray-400)">&rarr;</span>
+                    <span style="padding:4px 10px;background:var(--gray-100);border-radius:var(--radius-full)">Cross-check</span>
+                </div>
+                <p>Open the PDF, key the amounts. Scroll through 300 bank statement transactions, categorise each one. Half the working day spent on rote extraction before anyone touches a return.</p>
+                <div style="margin-top:16px;display:inline-flex;padding:6px 14px;border-radius:var(--radius-full);background:#fef2f2;color:#dc2626;font-size:.8125rem;font-weight:700">Hours of reading, keying, and cross-checking</div>
+            </div>
+            <!-- With Taxonomic -->
+            <div class="card" style="border-color:rgba(6,214,160,.3);background:#F6FEFB">
+                <div class="badge" style="margin-bottom:16px">With Taxonomic</div>
+                <h3 style="font-size:1.25rem;margin-bottom:6px">Your staff are reviewers</h3>
+                <div style="display:flex;align-items:center;gap:8px;font-size:.8125rem;font-weight:600;color:var(--gray-500);margin:12px 0 16px;flex-wrap:wrap">
+                    <span style="padding:4px 10px;background:var(--accent-glow);color:var(--accent-dark);border-radius:var(--radius-full)">Upload</span>
+                    <span style="color:var(--gray-400)">&rarr;</span>
+                    <span style="padding:4px 10px;background:var(--accent-glow);color:var(--accent-dark);border-radius:var(--radius-full)">Taxonomic</span>
+                    <span style="color:var(--gray-400)">&rarr;</span>
+                    <span style="padding:4px 10px;background:var(--accent-glow);color:var(--accent-dark);border-radius:var(--radius-full)">Review</span>
+                </div>
+                <p>Taxonomic reads the documents, classifies bank transactions, and produces a working paper. Your team opens it, confirms values, and moves straight to the return.</p>
+                <div style="margin-top:16px;display:inline-flex;padding:6px 14px;border-radius:var(--radius-full);background:var(--accent-glow);color:var(--accent-dark);font-size:.8125rem;font-weight:700">Upload. Review. File. Same team, more clients.</div>
+            </div>
+        </div>
+        <div class="trust-bar" style="margin-top:48px">
+            <span class="trust-bar-item" style="color:var(--gray-500)">Built in Cape Town</span>
+            <span class="trust-bar-item" style="color:var(--gray-500)">POPIA Compliant</span>
+            <span class="trust-bar-item" style="color:var(--gray-500)">Designed for SARS Filing</span>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ CTA ════════════════════════════════════════════ -->
+<section class="section section-darker dark" style="text-align:center;position:relative;overflow:hidden">
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:300px;background:radial-gradient(ellipse,var(--accent-glow) 0%,transparent 70%);pointer-events:none"></div>
+    <div class="section-inner" style="position:relative;z-index:1;max-width:640px;margin:0 auto">
+        <h2 style="font-size:2.25rem;font-weight:800;color:var(--white);margin-bottom:16px">Bring your real documents</h2>
+        <p style="color:var(--gray-400);font-size:1.0625rem;margin-bottom:36px">An IRP5, a medical aid cert, a few IT3(b)s &mdash; your actual client files. We will show you the working paper that comes out the other side, in two minutes.</p>
+        <a href="/contact" class="btn btn-white btn-arrow">Book a 30-Minute Demo</a>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div>
+                    <a href="/" class="footer-brand"><span>Tax</span>onomic</a>
+                    <p class="footer-desc">Documents in. Working papers out. Built for South African tax practitioners.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Product</h4>
+                        <a href="/how-it-works">How It Works</a>
+                        <a href="/features">Features</a>
+                        <a href="/pricing">Pricing</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <a href="/contact">Book a Demo</a>
+                        <a href="/signup">Get Started</a>
+                        <a href="/login">Sign In</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Contact</h4>
+                        <a href="mailto:hello@taxonomic.co.za">hello@taxonomic.co.za</a>
+                        <a href="#">Cape Town, SA</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="footer-copy">&copy; 2026 Taxonomic. All rights reserved.</span>
+                <span class="footer-trust">Hosted in South Africa &middot; POPIA Compliant</span>
+            </div>
+        </div>
+    </footer>
+    
+</body>
+</html>
